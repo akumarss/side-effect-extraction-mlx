@@ -1,0 +1,20 @@
+# Qwen3.5-2B: the default for a 16GB M2
+model: mlx-community/Qwen3.5-2B-MLX-4bit
+train: true
+data: data/final
+adapter_path: adapters/2b
+fine_tune_type: lora
+mask_prompt: true            # learn only the JSON answer, not the prompt
+num_layers: 16               # LoRA on the last 16 layers
+batch_size: 1
+grad_accumulation_steps: 4   # weights update once every 4 iterations
+grad_checkpoint: true        # less memory, a bit slower
+max_seq_length: 1024
+iters: 1600                  # about 2 passes over the training set
+learning_rate: 1.0e-5        # do not raise this with scale 20: training can collapse
+lora_parameters: {rank: 8, scale: 20.0, dropout: 0.0}
+steps_per_report: 20
+steps_per_eval: 200
+val_batches: 25
+save_every: 200
+seed: 7

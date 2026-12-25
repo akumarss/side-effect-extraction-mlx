@@ -1,0 +1,4785 @@
+{
+ "model": "mlx-community/Qwen3.5-2B-MLX-4bit",
+ "tuned": false,
+ "metrics": {
+  "report": {
+   "clean_json": 0.9875,
+   "suspect_drugs_precision": 0.8985507246376812,
+   "suspect_drugs_recall": 0.9393939393939394,
+   "suspect_drugs": 0.9185185185185185,
+   "other_drugs_precision": 1.0,
+   "other_drugs_recall": 0.391304347826087,
+   "other_drugs": 0.5625,
+   "reactions_precision": 0.19248826291079812,
+   "reactions_recall": 0.3867924528301887,
+   "reactions": 0.25705329153605017,
+   "criteria_precision": 0.21428571428571427,
+   "criteria_recall": 0.391304347826087,
+   "criteria": 0.27692307692307694,
+   "adverse_event": 0.975,
+   "onset_days": 0.65,
+   "action": 0.4875,
+   "outcome": 0.625,
+   "reporter": 0.425,
+   "all_correct": 0.0125
+  },
+  "sentence": {
+   "clean_json": 0.92,
+   "drugs_precision": 0.8,
+   "drugs_recall": 0.6829268292682927,
+   "drugs": 0.7368421052631579,
+   "effects_precision": 0.65,
+   "effects_recall": 0.5701754385964912,
+   "effects": 0.6074766355140186,
+   "all_correct": 0.52
+  }
+ },
+ "rows": [
+  {
+   "id": 0,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria"
+   ],
+   "task": "report",
+   "text": "for high blood pressure, i was put on nifedipine 10 mg. after that i had a splitting pain in the head and my bowels did not move for days. i now take a smaller dose on advice. i have been on iron tablets since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "headache",
+     "constipation"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "reduced",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "splitting pain in the head"
+    ],
+    "criteria": [
+     "splitting pain in the head"
+    ],
+    "onset_days": null,
+    "action": "reduced",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"nifedipine\" ],\n  \"other_drugs\": [ \"iron tablets\" ],\n  \"reactions\": [ \"splitting pain in the head\" ],\n  \"criteria\": [ \"splitting pain in the head\" ],\n  \"onset_days\": null,\n  \"action\": \"reduced\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 1,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "onset_days",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. Telmisartan 80 mg was prescribed to her for high blood pressure. After that she felt giddy and she blacked out for a few seconds. The casualty doctor checked her and let her go after an hour. She has been on folic acid since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [
+     "folic acid"
+    ],
+    "reactions": [
+     "dizziness",
+     "fainting"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "giddy",
+     "blacked out"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"telmisartan\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"giddy\", \"blacked out\" ],\n    \"criteria\": [],\n    \"onset_days\": 0,\n    \"action\": \"stopped\",\n    \"outcome\": \"not_recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 2,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Clinic note, 58-year-old man. Is there a cheaper brand of rivaroxaban 20 mg?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "rivaroxaban"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "clinician"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": false,\n  \"suspect_drugs\": [],\n  \"other_drugs\": [],\n  \"reactions\": [],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"unknown\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"clinician\"\n}"
+  },
+  {
+   "id": 3,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "onset_days",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. She brought up everything she ate and she could not stop scratching, after three weeks on it. This was from leflunomide 20 mg, given for arthritis. She did not miss any dose and is carrying on. Things are easing day by day, though some of it remains.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "leflunomide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "vomiting",
+     "itching"
+    ],
+    "criteria": [],
+    "onset_days": 21,
+    "action": "continued",
+    "outcome": "recovering",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "leflunomide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "itching"
+    ],
+    "criteria": [],
+    "onset_days": 3,
+    "action": "continued",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"leflunomide\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"itching\" ],\n  \"criteria\": [],\n  \"onset_days\": 3,\n  \"action\": \"continued\",\n  \"outcome\": \"recovering\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 4,
+   "correct": true,
+   "wrong_fields": [],
+   "task": "report",
+   "text": "blood kept dripping from my nose, a fortnight after the first tablet. this was from rivaroxaban 20 mg, given for a clot in the leg. i did not miss any dose and am carrying on. back to normal since then.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "nosebleed"
+    ],
+    "criteria": [],
+    "onset_days": 14,
+    "action": "continued",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "nosebleed"
+    ],
+    "criteria": [],
+    "onset_days": 14,
+    "action": "continued",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"rivaroxaban\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"nosebleed\" ],\n    \"criteria\": [],\n    \"onset_days\": 14,\n    \"action\": \"continued\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 5,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "my wife is the patient. pregabalin 150 mg was prescribed to her for nerve pain. on day 6 of taking it, her mouth felt like cotton and her shoes stopped fitting bcoz of puffy feet. she has not taken it since.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "dry mouth",
+     "leg swelling"
+    ],
+    "criteria": [],
+    "onset_days": 6,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "pregabalin",
+    "other_drugs": "",
+    "reactions": [
+     "dry mouth",
+     "puffy feet"
+    ],
+    "criteria": "",
+    "onset_days": 6,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": \"pregabalin\",\n    \"other_drugs\": \"\",\n    \"reactions\": [\n        \"dry mouth\",\n        \"puffy feet\"\n    ],\n    \"criteria\": \"\",\n    \"onset_days\": 6,\n    \"action\": \"stopped\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 6,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "onset_days",
+    "action",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "For diabetes, I was put on gliclazide 40 mg. After three weeks on it, I felt giddy. The casualty doctor checked me and let me go after an hour.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "dizziness"
+    ],
+    "criteria": [],
+    "onset_days": 21,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "giddy"
+    ],
+    "criteria": [],
+    "onset_days": 3,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"gliclazide\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"giddy\" ],\n    \"criteria\": [],\n    \"onset_days\": 3,\n    \"action\": \"stopped\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 7,
+   "correct": false,
+   "wrong_fields": [
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Asking for my son. Diclofenac 50 mg was prescribed to him for back pain. The day after starting it, his chest was covered in red bumps. The casualty doctor checked him and let him go after an hour. There is no change at all, just as bad.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "rash"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "unknown",
+    "outcome": "not_recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "rash"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"diclofenac\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"rash\" ],\n  \"criteria\": [],\n  \"onset_days\": 1,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 8,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action"
+   ],
+   "task": "report",
+   "text": "my skin and eyes had a yellow tinge and my calves and shoulders ached as if i had run a marathon. this was from rosuvastatin 20 mg, given for high cholesterol. i now need help to dress and have permanently lost my independence. there is no change at all, just as bad.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "jaundice",
+     "muscle pain"
+    ],
+    "criteria": [
+     "disability"
+    ],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "rosuvastatin",
+    "other_drugs": "",
+    "reactions": [
+     "yellow tinge",
+     "aching"
+    ],
+    "criteria": [
+     "disability"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": \"rosuvastatin\",\n    \"other_drugs\": \"\",\n    \"reactions\": [\n        \"yellow tinge\",\n        \"aching\"\n    ],\n    \"criteria\": [\n        \"disability\"\n    ],\n    \"onset_days\": null,\n    \"action\": \"stopped\",\n    \"outcome\": \"not_recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 9,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Pharmacist here, reporting for a female customer. She has taken leflunomide 20 mg for arthritis for a month now without any issue. When is the next check-up?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "leflunomide"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": false,\n    \"suspect_drugs\": [],\n    \"other_drugs\": [],\n    \"reactions\": [],\n    \"criteria\": [],\n    \"onset_days\": null,\n    \"action\": \"unknown\",\n    \"outcome\": \"unknown\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 10,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. Rosuvastatin 20 mg was prescribed to her for high cholesterol. After three weeks on it, her calves and shoulders ached as if she had run a marathon and her skin and eyes had a yellow tinge. She now needs help to dress and has permanently lost her independence. She has not taken it since.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "muscle pain",
+     "jaundice"
+    ],
+    "criteria": [
+     "disability"
+    ],
+    "onset_days": 21,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "Rosuvastatin",
+    "other_drugs": "",
+    "reactions": [
+     "abdominal pain",
+     "dizziness",
+     "headache",
+     "itching",
+     "nausea",
+     "rash",
+     "skin",
+     "yellow tinge"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 3,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": \"Rosuvastatin\",\n    \"other_drugs\": \"\",\n    \"reactions\": [\n        \"abdominal pain\",\n        \"dizziness\",\n        \"headache\",\n        \"itching\",\n        \"nausea\",\n        \"rash\",\n        \"skin\",\n        \"yellow tinge\"\n    ],\n    \"criteria\": [\n        \"hospitalisation\"\n    ],\n    \"onset_days\": 3,\n    \"action\": \"stopped\",\n    \"outcome\": \"not_recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 11,
+   "correct": false,
+   "wrong_fields": [
+    "outcome"
+   ],
+   "task": "report",
+   "text": "For a clot in the leg, I was put on rivaroxaban 15 mg. The day after starting it, blood kept dripping from my nose. The casualty doctor checked me and let me go after an hour. It was discontinued. I did not have any headache or jaundice.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "nosebleed"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "nosebleed"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"rivaroxaban\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"nosebleed\" ],\n  \"criteria\": [],\n  \"onset_days\": 1,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 12,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "criteria",
+    "onset_days",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Ward nurse reporting, male, 71. He felt giddy and his glucometer showed 48 and he was sweating, after three weeks on it. This was from gliclazide 40 mg, given for diabetes. He did not survive. He has been on folic acid since long before this, with no trouble. He did not have any cough or itching.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [
+     "folic acid"
+    ],
+    "reactions": [
+     "dizziness",
+     "low blood sugar"
+    ],
+    "criteria": [
+     "death"
+    ],
+    "onset_days": 21,
+    "action": "unknown",
+    "outcome": "fatal",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "giddy",
+     "sweating"
+    ],
+    "criteria": [],
+    "onset_days": 3,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"gliclazide\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"giddy\", \"sweating\" ],\n  \"criteria\": [],\n  \"onset_days\": 3,\n  \"action\": \"stopped\",\n  \"outcome\": \"not_recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 13,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "onset_days",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "I am the treating doctor. Female patient, 44. Gliclazide 80 mg was prescribed to her for diabetes. After that she felt giddy. The casualty doctor checked her and let her go after an hour. She has not taken it since. She has been on iron tablets since long before this, with no trouble. She did not have any rash or cough.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "dizziness"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "giddy"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "casualty doctor"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"gliclazide\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"giddy\" ],\n    \"criteria\": [],\n    \"onset_days\": 0,\n    \"action\": \"stopped\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"casualty doctor\"\n}"
+  },
+  {
+   "id": 14,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "onset_days",
+    "action"
+   ],
+   "task": "report",
+   "text": "Everything looked hazy to me. This was from pregabalin 75 mg, given for nerve pain.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "blurred vision"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "pregabalin",
+    "other_drugs": "",
+    "reactions": [
+     "hazy"
+    ],
+    "criteria": "",
+    "onset_days": "0",
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": \"pregabalin\",\n    \"other_drugs\": \"\",\n    \"reactions\": [\n        \"hazy\"\n    ],\n    \"criteria\": \"\",\n    \"onset_days\": \"0\",\n    \"action\": \"stopped\",\n    \"outcome\": \"unknown\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 15,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "adverse_event"
+   ],
+   "task": "report",
+   "text": "Gliclazide 40 mg was prescribed to me for diabetes. The day after starting it, the room was going round and round when I got up. I now take a smaller dose on advice. Back to normal since then.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "dizziness"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": false,\n    \"suspect_drugs\": [\n        \"gliclazide\"\n    ],\n    \"other_drugs\": [],\n    \"reactions\": [],\n    \"criteria\": [],\n    \"onset_days\": 1,\n    \"action\": \"reduced\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 16,
+   "correct": false,
+   "wrong_fields": [
+    "onset_days",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Ward nurse reporting, male, 71. Diclofenac 75 mg was prescribed to him for back pain. After three weeks on it, he noticed blotchy red skin on his back. There is no change at all, just as bad. He did not have any itching or palpitations.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "rash"
+    ],
+    "criteria": [],
+    "onset_days": 21,
+    "action": "unknown",
+    "outcome": "not_recovered",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "Diclofenac"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "rash"
+    ],
+    "criteria": [],
+    "onset_days": 3,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"Diclofenac\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"rash\" ],\n  \"criteria\": [],\n  \"onset_days\": 3,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 17,
+   "correct": false,
+   "wrong_fields": [
+    "suspect_drugs",
+    "reactions",
+    "onset_days",
+    "action"
+   ],
+   "task": "report",
+   "text": "Gliclazide 40 mg was prescribed to me for diabetes. After that my glucometer showed 48 and I was sweating. I did not have any itching or palpitations.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "low blood sugar"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "Gliclazide 40 mg"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "sweating"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"Gliclazide 40 mg\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"sweating\" ],\n    \"criteria\": [],\n    \"onset_days\": 0,\n    \"action\": \"stopped\",\n    \"outcome\": \"unknown\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 18,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days",
+    "action"
+   ],
+   "task": "report",
+   "text": "for high blood pressure, i was put on telmisartan 40 mg. a fortnight after the first tablet, i blacked out for a few seconds and the room was going round and round when i got up.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "fainting",
+     "dizziness"
+    ],
+    "criteria": [],
+    "onset_days": 14,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "telmisartan",
+    "other_drugs": "",
+    "reactions": "blackout",
+    "criteria": "life_threatening",
+    "onset_days": "0",
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": \"telmisartan\",\n    \"other_drugs\": \"\",\n    \"reactions\": \"blackout\",\n    \"criteria\": \"life_threatening\",\n    \"onset_days\": \"0\",\n    \"action\": \"stopped\",\n    \"outcome\": \"unknown\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 19,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "action",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "Rivaroxaban 15 mg was prescribed to me for a clot in the leg. After that I had blood in the stool from a bleeding ulcer and blood kept dripping from my nose. The emergency team said I nearly died. I did not miss any dose and am carrying on.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "gastrointestinal bleeding",
+     "nosebleed"
+    ],
+    "criteria": [
+     "life_threatening"
+    ],
+    "onset_days": null,
+    "action": "continued",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "Rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "blood in the stool",
+     "bleeding from nose"
+    ],
+    "criteria": [
+     "died"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "fatal",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"Rivaroxaban\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"blood in the stool\", \"bleeding from nose\" ],\n  \"criteria\": [ \"died\" ],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"fatal\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 20,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "onset_days",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "clinic note, 58-year-old man. for a urine infection, he was put on ciprofloxacin 500 mg. after that he passed watery motions six times, he noticed blotchy red skin on his back and he felt like throwing up but nothing came out. things are easing day by day, though some of it remains.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "ciprofloxacin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "diarrhoea",
+     "rash",
+     "nausea"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "recovering",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "ciprofloxacin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "nausea",
+     "vomiting",
+     "diarrhoea",
+     "abdominal pain",
+     "dizziness",
+     "headache",
+     "rash",
+     "itching",
+     "blotchy red skin"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "continued",
+    "outcome": "recovering"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [\n        \"ciprofloxacin\"\n    ],\n    \"other_drugs\": [],\n    \"reactions\": [\n        \"nausea\",\n        \"vomiting\",\n        \"diarrhoea\",\n        \"abdominal pain\",\n        \"dizziness\",\n        \"headache\",\n        \"rash\",\n        \"itching\",\n        \"blotchy red skin\"\n    ],\n    \"criteria\": [],\n    \"onset_days\": 0,\n    \"action\": \"continued\",\n    \"outcome\": \"recovering\"\n}"
+  },
+  {
+   "id": 21,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "onset_days",
+    "action",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "My shoes stopped fitting because of puffy feet, less than an hour after the first dose. This was from nifedipine 20 mg, given for high blood pressure. It was discontinued. There is no change at all, just as bad.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "leg swelling"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "puffy feet"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "discontinued",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"nifedipine\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"puffy feet\" ],\n  \"criteria\": [],\n  \"onset_days\": 1,\n  \"action\": \"discontinued\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 22,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "my wife is the patient. she was gasping for air and her belly hurt badly, on day 9 of taking it. this was from diclofenac 50 mg, given for back pain. she did not survive.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "breathlessness",
+     "abdominal pain"
+    ],
+    "criteria": [
+     "death"
+    ],
+    "onset_days": 9,
+    "action": "unknown",
+    "outcome": "fatal",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "gasping for air",
+     "belly hurt badly"
+    ],
+    "criteria": [
+     "death"
+    ],
+    "onset_days": 9,
+    "action": "stopped",
+    "outcome": "fatal",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"diclofenac\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"gasping for air\", \"belly hurt badly\" ],\n  \"criteria\": [ \"death\" ],\n  \"onset_days\": 9,\n  \"action\": \"stopped\",\n  \"outcome\": \"fatal\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 23,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "criteria",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "Telmisartan 80 mg was prescribed to me for high blood pressure. After that the room was going round and round when I got up and I collapsed and lost consciousness briefly. They kept me on the ward for three days. I have not taken it since. Things are easing day by day, though some of it remains. I have been on iron tablets since long before this, with no trouble. I did not have any vomiting or palpitations.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "dizziness",
+     "fainting"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "Telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "collapsed",
+     "lost consciousness"
+    ],
+    "criteria": [
+     "death",
+     "life_threatening"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [\n    \"Telmisartan\"\n  ],\n  \"other_drugs\": [],\n  \"reactions\": [\n    \"collapsed\",\n    \"lost consciousness\"\n  ],\n  \"criteria\": [\n    \"death\",\n    \"life_threatening\"\n  ],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 24,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "action",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "My bowels did not move for days and my heart was pounding and skipping beats, on day 9 of taking it. This was from nifedipine 20 mg, given for high blood pressure. The casualty doctor checked me and let me go after an hour. I did not miss any dose and am carrying on.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "constipation",
+     "palpitations"
+    ],
+    "criteria": [],
+    "onset_days": 9,
+    "action": "continued",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "nausea",
+     "vomiting",
+     "diarrhoea",
+     "constipation",
+     "abdominal pain",
+     "dizziness",
+     "headache",
+     "rash",
+     "itching",
+     "facial swelling",
+     "breathlessness",
+     "cough",
+     "palpitations",
+     "fainting",
+     "muscle pain",
+     "leg swelling",
+     "drowsiness",
+     "insomnia",
+     "low blood sugar",
+     "gastrointestinal bleeding",
+     "jaundice",
+     "seizure",
+     "blurred vision",
+     "dry mouth",
+     "hair loss",
+     "nosebleed"
+    ],
+    "criteria": [
+     "death",
+     "life_threatening",
+     "hospitalisation",
+     "disability"
+    ],
+    "onset_days": 9,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"nifedipine\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"nausea\", \"vomiting\", \"diarrhoea\", \"constipation\", \"abdominal pain\", \"dizziness\", \"headache\", \"rash\", \"itching\", \"facial swelling\", \"breathlessness\", \"cough\", \"palpitations\", \"fainting\", \"muscle pain\", \"leg swelling\", \"drowsiness\", \"insomnia\", \"low blood sugar\", \"gastrointestinal bleeding\", \"jaundice\", \"seizure\", \"blurred vision\", \"dry mouth\", \"hair loss\", \"nosebleed\" ],\n  \"criteria\": [ \"death\", \"life_threatening\", \"hospitalisation\", \"disability\" ],\n  \"onset_days\": 9,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 25,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "This is about my father. For high blood pressure, he was put on nifedipine 20 mg. The day after starting it, his bowels did not move for days. The casualty doctor checked him and let him go after an hour. He now takes a smaller dose on advice. Back to normal since then. He has been on iron tablets since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "constipation"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "diarrhoea"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 1,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"nifedipine\" ],\n  \"other_drugs\": [ \"iron tablets\" ],\n  \"reactions\": [ \"diarrhoea\" ],\n  \"criteria\": [ \"hospitalisation\" ],\n  \"onset_days\": 1,\n  \"action\": \"reduced\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 26,
+   "correct": false,
+   "wrong_fields": [
+    "suspect_drugs",
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Asking for my son. The leaflet for rivaroxaban lists palpitations. He has not noticed anything like that. Is it still safe for a clot in the leg?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "rivaroxaban"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": false,\n  \"suspect_drugs\": [\"rivaroxaban\"],\n  \"other_drugs\": [],\n  \"reactions\": [],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"unknown\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 27,
+   "correct": false,
+   "wrong_fields": [
+    "suspect_drugs",
+    "other_drugs",
+    "reactions",
+    "criteria",
+    "adverse_event",
+    "onset_days",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Rosuvastatin 20 mg was prescribed to me for high cholesterol. A fortnight after the first tablet, I had a splitting pain in the head, my skin and eyes had a yellow tinge and my calves and shoulders ached as if I had run a marathon. The emergency team said I nearly died. Things are easing day by day, though some of it remains. I have been on cetirizine since long before this, with no trouble. I did not have any vomiting or rash.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "headache",
+     "jaundice",
+     "muscle pain"
+    ],
+    "criteria": [
+     "life_threatening"
+    ],
+    "onset_days": 14,
+    "action": "unknown",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "pred": null,
+   "clean": false,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [\n    \"rosuvastatin\"\n  ],\n  \"other_drugs\": [\n    \"cetirizine\"\n  ],\n  \"reactions\": [\n    \"nausea\",\n    \"vomiting\",\n    \"diarrhoea\",\n    \"constipation\",\n    \"abdominal pain\",\n    \"dizziness\",\n    \"headache\",\n    \"rash\",\n    \"itching\",\n    \"facial swelling\",\n    \"breathlessness\",\n    \"cough\",\n    \"palpitations\",\n    \"fainting\",\n    \"muscle pain\",\n    \"leg swelling\",\n    \"drowsiness\",\n    \"insomnia\",\n    \"low blood sugar\",\n    \"gastrointestinal bleeding\",\n    \"jaundice\",\n    \"seizure\",\n    \"blurred vision\",\n    \"dry mouth\",\n    \"hair loss\",\n    \"nosebleed\"\n  ],\n  \"criteria\": [\n    \"death\",\n    \"life_threatening\",\n    \"hospitalisation\",\n    \"disability\"\n  ],\n  \"onset_days\": 2,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient"
+  },
+  {
+   "id": 28,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Is there a cheaper brand of gliclazide 80 mg?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "gliclazide"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": null,
+    "outcome": null,
+    "reporter": null
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": false,\n    \"suspect_drugs\": [],\n    \"other_drugs\": [],\n    \"reactions\": [],\n    \"criteria\": [],\n    \"onset_days\": null,\n    \"action\": null,\n    \"outcome\": null,\n    \"reporter\": null\n}"
+  },
+  {
+   "id": 29,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Asking for my son. For high blood pressure, he was put on telmisartan 80 mg. A fortnight after the first tablet, his eyelids and lips puffed up. They kept him on the ward for three days. Back to normal since then. He did not have any palpitations or rash.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "facial swelling"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 14,
+    "action": "unknown",
+    "outcome": "recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "puffing"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "continued",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"telmisartan\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"puffing\" ],\n    \"criteria\": [],\n    \"onset_days\": 1,\n    \"action\": \"continued\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 30,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Asking for my son. He has taken gliclazide 80 mg for diabetes for a month now without any issue. When is the next check-up?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "gliclazide"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": false,\n    \"suspect_drugs\": [],\n    \"other_drugs\": [],\n    \"reactions\": [],\n    \"criteria\": [],\n    \"onset_days\": null,\n    \"action\": \"unknown\",\n    \"outcome\": \"unknown\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 31,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. Pregabalin 75 mg was prescribed to her for nerve pain. The day after starting it, everything looked hazy to her. She did not miss any dose and is carrying on. She did not have any palpitations or itching.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "blurred vision"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "continued",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "dizziness"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "continued",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"pregabalin\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"dizziness\" ],\n  \"criteria\": [],\n  \"onset_days\": 1,\n  \"action\": \"continued\",\n  \"outcome\": \"recovering\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 32,
+   "correct": false,
+   "wrong_fields": [
+    "suspect_drugs",
+    "reactions",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "pharmacist here, reporting for a female customer her skin and eyes had a yellow tinge, a fortnight after the first tablet this was from rosuvastatin 20 mg, given for high cholesterol it was discontinued back to normal since then she has been on cetirizine since long before this, with no trouble",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "jaundice"
+    ],
+    "criteria": [],
+    "onset_days": 14,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin 20 mg"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "yellow tinge"
+    ],
+    "criteria": null,
+    "onset_days": 14,
+    "action": "discontinued",
+    "outcome": "recovered",
+    "reporter": "pharmacist"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"rosuvastatin 20 mg\" ],\n    \"other_drugs\": [ \"cetirizine\" ],\n    \"reactions\": [ \"yellow tinge\" ],\n    \"criteria\": null,\n    \"onset_days\": 14,\n    \"action\": \"discontinued\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"pharmacist\"\n}"
+  },
+  {
+   "id": 33,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "onset_days",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "my wife is the patient. nifedipine 10 mg was prescribed to her for high blood pressure. less than an hour after the first dose, she had a splitting pain in the head and her bowels did not move for days. the casualty dr checked her and let her go after an hour. she now takes a smaller dose on advice. back to normal since then. she has been on folic acid since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [
+     "folic acid"
+    ],
+    "reactions": [
+     "headache",
+     "constipation"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "headache"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"nifedipine\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"headache\" ],\n  \"criteria\": [],\n  \"onset_days\": 1,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 34,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "For high cholesterol, I was put on rosuvastatin 10 mg. After that my skin and eyes had a yellow tinge. I have been on cetirizine since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "jaundice"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "yellow tinge"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [\"rosuvastatin\"],\n  \"other_drugs\": [\"cetirizine\"],\n  \"reactions\": [\n    \"yellow tinge\"\n  ],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"not_recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 35,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. Her skin and eyes had a yellow tinge, her calves and shoulders ached as if she had run a marathon and she had a splitting pain in the head. This was from rosuvastatin 10 mg, given for high cholesterol. They kept her on the ward for three days. She did not miss any dose and is carrying on. Things are easing day by day, though some of it remains. She has been on cetirizine since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "jaundice",
+     "muscle pain",
+     "headache"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": null,
+    "action": "continued",
+    "outcome": "recovering",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "rosuvastatin",
+    "other_drugs": "cetirizine",
+    "reactions": [
+     "yellow tinge",
+     "aching",
+     "splitting pain in the head"
+    ],
+    "criteria": "fatality",
+    "onset_days": "0",
+    "action": "continued",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": \"rosuvastatin\",\n  \"other_drugs\": \"cetirizine\",\n  \"reactions\": [\n    \"yellow tinge\",\n    \"aching\",\n    \"splitting pain in the head\"\n  ],\n  \"criteria\": \"fatality\",\n  \"onset_days\": \"0\",\n  \"action\": \"continued\",\n  \"outcome\": \"recovering\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 36,
+   "correct": false,
+   "wrong_fields": [
+    "action"
+   ],
+   "task": "report",
+   "text": "For nerve pain, I was put on pregabalin 150 mg. On day 7 of taking it, my mouth felt like cotton. Back to normal since then.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "dry mouth"
+    ],
+    "criteria": [],
+    "onset_days": 7,
+    "action": "unknown",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "pregabalin",
+    "other_drugs": "",
+    "reactions": "dry mouth",
+    "criteria": "",
+    "onset_days": 7,
+    "action": "continued",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": \"pregabalin\",\n  \"other_drugs\": \"\",\n  \"reactions\": \"dry mouth\",\n  \"criteria\": \"\",\n  \"onset_days\": 7,\n  \"action\": \"continued\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 37,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days",
+    "action"
+   ],
+   "task": "report",
+   "text": "For arthritis, I was put on leflunomide 10 mg. After three weeks on it, I had a tickly cough all night and I found clumps of hair on the pillow. Back to normal since then.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "leflunomide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "cough",
+     "hair loss"
+    ],
+    "criteria": [],
+    "onset_days": 21,
+    "action": "unknown",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "leflunomide",
+    "other_drugs": "",
+    "reactions": "cough",
+    "criteria": "unknown",
+    "onset_days": 3,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": \"leflunomide\",\n  \"other_drugs\": \"\",\n  \"reactions\": \"cough\",\n  \"criteria\": \"unknown\",\n  \"onset_days\": 3,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 38,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Asking for my son. He had blood in the stool from a bleeding ulcer. This was from diclofenac 50 mg, given for back pain. They kept him on the ward for three days. Back to normal since then. He has been on cetirizine since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "gastrointestinal bleeding"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "blood in the stool"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"diclofenac\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"blood in the stool\" ],\n  \"criteria\": [ \"hospitalisation\" ],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 39,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Ward nurse reporting, male, 71. He had a splitting pain in the head and his heart was pounding and skipping beats. This was from nifedipine 20 mg, given for high blood pressure. He has not taken it since. He has been on iron tablets since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "headache",
+     "palpitations"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "headache",
+     "palpitations"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"nifedipine\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"headache\", \"palpitations\" ],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 40,
+   "correct": false,
+   "wrong_fields": [
+    "criteria",
+    "onset_days",
+    "action"
+   ],
+   "task": "report",
+   "text": "Rosuvastatin 20 mg was prescribed to me for high cholesterol. A fortnight after the first tablet, I had a splitting pain in the head. There is no change at all, just as bad. I have been on cetirizine since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "headache"
+    ],
+    "criteria": [],
+    "onset_days": 14,
+    "action": "unknown",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "rosuvastatin",
+    "other_drugs": "cetirizine",
+    "reactions": "headache",
+    "criteria": "pain",
+    "onset_days": "2",
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": \"rosuvastatin\",\n  \"other_drugs\": \"cetirizine\",\n  \"reactions\": \"headache\",\n  \"criteria\": \"pain\",\n  \"onset_days\": \"2\",\n  \"action\": \"stopped\",\n  \"outcome\": \"not_recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 41,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "criteria",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "I had blood in the stool from a bleeding ulcer and blood kept dripping from my nose, on day 9 of taking it. This was from rivaroxaban 15 mg, given for a clot in the leg. The emergency team said I nearly died. It was discontinued. Things are easing day by day, though some of it remains. I have been on cetirizine since long before this, with no trouble. I did not have any vomiting or palpitations.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "gastrointestinal bleeding",
+     "nosebleed"
+    ],
+    "criteria": [
+     "life_threatening"
+    ],
+    "onset_days": 9,
+    "action": "stopped",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "bleeding"
+    ],
+    "criteria": [
+     "death"
+    ],
+    "onset_days": 9,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"rivaroxaban\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"bleeding\" ],\n  \"criteria\": [ \"death\" ],\n  \"onset_days\": 9,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 42,
+   "correct": false,
+   "wrong_fields": [
+    "onset_days",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Clinic note, 58-year-old man. For arthritis, he was put on leflunomide 10 mg. After that he had a tickly cough all night. He did not have any itching or headache.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "leflunomide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "cough"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "leflunomide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "cough"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"leflunomide\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"cough\" ],\n  \"criteria\": [],\n  \"onset_days\": 0,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovering\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 43,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Clinic note, 58-year-old man. For nerve pain, he was put on pregabalin 75 mg. Less than an hour after the first dose, his mouth felt like cotton and he could barely stay awake at lunch. Things are easing day by day, though some of it remains. He has been on iron tablets since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "dry mouth",
+     "drowsiness"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "unknown",
+    "outcome": "recovering",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "nausea",
+     "vomiting",
+     "diarrhoea",
+     "constipation",
+     "abdominal pain",
+     "dizziness",
+     "headache",
+     "rash",
+     "itching",
+     "facial swelling",
+     "breathlessness",
+     "cough",
+     "palpitations",
+     "fainting",
+     "muscle pain",
+     "leg swelling",
+     "drowsiness",
+     "insomnia",
+     "low blood sugar",
+     "gastrointestinal bleeding",
+     "jaundice",
+     "seizure",
+     "blurred vision",
+     "dry mouth",
+     "hair loss",
+     "nosebleed"
+    ],
+    "criteria": null,
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [\n        \"pregabalin\"\n    ],\n    \"other_drugs\": [\n        \"iron tablets\"\n    ],\n    \"reactions\": [\n        \"nausea\",\n        \"vomiting\",\n        \"diarrhoea\",\n        \"constipation\",\n        \"abdominal pain\",\n        \"dizziness\",\n        \"headache\",\n        \"rash\",\n        \"itching\",\n        \"facial swelling\",\n        \"breathlessness\",\n        \"cough\",\n        \"palpitations\",\n        \"fainting\",\n        \"muscle pain\",\n        \"leg swelling\",\n        \"drowsiness\",\n        \"insomnia\",\n        \"low blood sugar\",\n        \"gastrointestinal bleeding\",\n        \"jaundice\",\n        \"seizure\",\n        \"blurred vision\",\n        \"dry mouth\",\n        \"hair loss\",\n        \"nosebleed\"\n    ],\n    \"criteria\": null,\n    \"onset_days\": 0,\n    \"action\": \"stopped\",\n    \"outcome\": \"recovering\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 44,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "criteria",
+    "onset_days",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "I am the treating doctor. Female patient, 44. Telmisartan 40 mg was prescribed to her for high blood pressure. After that her eyelids and lips puffed up and the room was going round and round when she got up. The casualty doctor checked her and let her go after an hour. She has not taken it since. There is no change at all, just as bad. She has been on iron tablets since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "facial swelling",
+     "dizziness"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "dizziness"
+    ],
+    "criteria": [
+     "dizziness"
+    ],
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "health_professional"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"telmisartan\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"dizziness\" ],\n    \"criteria\": [ \"dizziness\" ],\n    \"onset_days\": 0,\n    \"action\": \"stopped\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"health_professional\"\n}"
+  },
+  {
+   "id": 45,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. Is there a cheaper brand of leflunomide 10 mg?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "leflunomide"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": null,
+    "outcome": null,
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": false,\n    \"suspect_drugs\": [],\n    \"other_drugs\": [],\n    \"reactions\": [],\n    \"criteria\": [],\n    \"onset_days\": null,\n    \"action\": null,\n    \"outcome\": null,\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 46,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "writing about my mother. for arthritis, she was put on leflunomide 20 mg. after that she could not stop scratching and she puked twice. she did not miss any dose and is carrying on. there is no change at all, just as bad.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "leflunomide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "itching",
+     "vomiting"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "continued",
+    "outcome": "not_recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "leflunomide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "nausea",
+     "vomiting"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"leflunomide\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"nausea\", \"vomiting\" ],\n    \"criteria\": [],\n    \"onset_days\": null,\n    \"action\": \"stopped\",\n    \"outcome\": \"not_recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 47,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria"
+   ],
+   "task": "report",
+   "text": "I had a convulsion and my chest was covered in red bumps, on day 8 of taking it. This was from ciprofloxacin 500 mg, given for a urine infection. They kept me on the ward for three days. It was discontinued. Things are easing day by day, though some of it remains. I have been on cetirizine since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "ciprofloxacin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "seizure",
+     "rash"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 8,
+    "action": "stopped",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "ciprofloxacin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "convulsion",
+     "rash"
+    ],
+    "criteria": [
+     "death",
+     "life_threatening",
+     "hospitalisation",
+     "disability"
+    ],
+    "onset_days": 8,
+    "action": "stopped",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"ciprofloxacin\" ],\n  \"other_drugs\": [ \"cetirizine\" ],\n  \"reactions\": [ \"convulsion\", \"rash\" ],\n  \"criteria\": [ \"death\", \"life_threatening\", \"hospitalisation\", \"disability\" ],\n  \"onset_days\": 8,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovering\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 48,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs"
+   ],
+   "task": "report",
+   "text": "The leaflet for rosuvastatin lists palpitations. I have not noticed anything like that. Is it still safe for high cholesterol?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "rosuvastatin"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": false,\n  \"suspect_drugs\": [],\n  \"other_drugs\": [],\n  \"reactions\": [],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"unknown\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 49,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "onset_days",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. Pregabalin 150 mg was prescribed to her for nerve pain. After that her shoes stopped fitting because of puffy feet. She did not miss any dose and is carrying on. There is no change at all, just as bad.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "leg swelling"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "continued",
+    "outcome": "not_recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "pregabalin",
+    "other_drugs": "",
+    "reactions": "puffy feet",
+    "criteria": "",
+    "onset_days": 0,
+    "action": "continued",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": \"pregabalin\",\n    \"other_drugs\": \"\",\n    \"reactions\": \"puffy feet\",\n    \"criteria\": \"\",\n    \"onset_days\": 0,\n    \"action\": \"continued\",\n    \"outcome\": \"not_recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 50,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "action",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "For high cholesterol, I was put on rosuvastatin 20 mg. After that I had a splitting pain in the head and my calves and shoulders ached as if I had run a marathon. There is no change at all, just as bad. I have been on cetirizine since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "headache",
+     "muscle pain"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "headache",
+     "muscle pain"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [\"rosuvastatin\"],\n  \"other_drugs\": [],\n  \"reactions\": [\n    \"headache\",\n    \"muscle pain\"\n  ],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 51,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria"
+   ],
+   "task": "report",
+   "text": "for back pain, i was put on diclofenac 75 mg. the day after starting it, i could not catch my breath, i had blood in the stool from a bleeding ulcer and i had a sharp tummy ache. i have not taken it since. back to normal since then. i have been on omeprazole since long before this, with no trouble. i did not have any jaundice or cough.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "breathlessness",
+     "gastrointestinal bleeding",
+     "abdominal pain"
+    ],
+    "criteria": [],
+    "onset_days": 1,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "nausea",
+     "vomiting",
+     "diarrhoea",
+     "constipation",
+     "abdominal pain",
+     "dizziness",
+     "headache",
+     "rash",
+     "itching",
+     "facial swelling",
+     "breathlessness",
+     "cough",
+     "palpitations",
+     "fainting",
+     "muscle pain",
+     "leg swelling",
+     "drowsiness",
+     "insomnia",
+     "low blood sugar",
+     "gastrointestinal bleeding",
+     "jaundice",
+     "seizure",
+     "blurred vision",
+     "dry mouth",
+     "hair loss",
+     "nosebleed"
+    ],
+    "criteria": [
+     "death",
+     "life_threatening",
+     "hospitalisation",
+     "disability"
+    ],
+    "onset_days": 1,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"diclofenac\" ],\n  \"other_drugs\": [ \"omeprazole\" ],\n  \"reactions\": [ \"nausea\", \"vomiting\", \"diarrhoea\", \"constipation\", \"abdominal pain\", \"dizziness\", \"headache\", \"rash\", \"itching\", \"facial swelling\", \"breathlessness\", \"cough\", \"palpitations\", \"fainting\", \"muscle pain\", \"leg swelling\", \"drowsiness\", \"insomnia\", \"low blood sugar\", \"gastrointestinal bleeding\", \"jaundice\", \"seizure\", \"blurred vision\", \"dry mouth\", \"hair loss\", \"nosebleed\" ],\n  \"criteria\": [ \"death\", \"life_threatening\", \"hospitalisation\", \"disability\" ],\n  \"onset_days\": 1,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 52,
+   "correct": false,
+   "wrong_fields": [
+    "suspect_drugs",
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Asking for my son. The leaflet for diclofenac lists cough. He has not noticed anything like that. Is it still safe for back pain?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "diclofenac"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": false,\n  \"suspect_drugs\": [\"diclofenac\"],\n  \"other_drugs\": [],\n  \"reactions\": [],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"unknown\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 53,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions"
+   ],
+   "task": "report",
+   "text": "For high cholesterol, I was put on rosuvastatin 20 mg. On day 2 of taking it, my calves and shoulders ached as if I had run a marathon and I had a splitting pain in the head. I now take a smaller dose on advice. Back to normal since then. I have been on iron tablets since long before this, with no trouble. I did not have any vomiting or jaundice.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "muscle pain",
+     "headache"
+    ],
+    "criteria": [],
+    "onset_days": 2,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "abdominal pain",
+     "dizziness",
+     "headache"
+    ],
+    "criteria": [],
+    "onset_days": 2,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [\"rosuvastatin\"],\n  \"other_drugs\": [],\n  \"reactions\": [\n    \"abdominal pain\",\n    \"dizziness\",\n    \"headache\"\n  ],\n  \"criteria\": [],\n  \"onset_days\": 2,\n  \"action\": \"reduced\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 54,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "For high blood pressure, I was put on telmisartan 40 mg. The day after starting it, my eyelids and lips puffed up. They kept me on the ward for three days. I did not miss any dose and am carrying on. I have been on omeprazole since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "facial swelling"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 1,
+    "action": "continued",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "puffing"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 1,
+    "action": "continued",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"telmisartan\" ],\n  \"other_drugs\": [ \"omeprazole\" ],\n  \"reactions\": [ \"puffing\" ],\n  \"criteria\": [ \"hospitalisation\" ],\n  \"onset_days\": 1,\n  \"action\": \"continued\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 55,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action"
+   ],
+   "task": "report",
+   "text": "Nifedipine 10 mg was prescribed to me for high blood pressure. On day 7 of taking it, my shoes stopped fitting because of puffy feet and my heart was pounding and skipping beats. The casualty doctor checked me and let me go after an hour. Back to normal since then.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "leg swelling",
+     "palpitations"
+    ],
+    "criteria": [],
+    "onset_days": 7,
+    "action": "unknown",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "Nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "puffy feet",
+     "palpitations"
+    ],
+    "criteria": [],
+    "onset_days": 7,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"Nifedipine\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"puffy feet\", \"palpitations\" ],\n    \"criteria\": [],\n    \"onset_days\": 7,\n    \"action\": \"stopped\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 56,
+   "correct": false,
+   "wrong_fields": [
+    "criteria",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "writing about my mother she had a splitting pain in the head, on day 3 of taking it this was from nifedipine 20 mg, given for high blood pressure the casualty doctor checked her and let her go after an hour she now takes a smaller dose on advice there is no change at all, just as bad",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "headache"
+    ],
+    "criteria": [],
+    "onset_days": 3,
+    "action": "reduced",
+    "outcome": "not_recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "headache"
+    ],
+    "criteria": [
+     "pain"
+    ],
+    "onset_days": 3,
+    "action": "reduced",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"nifedipine\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"headache\" ],\n    \"criteria\": [ \"pain\" ],\n    \"onset_days\": 3,\n    \"action\": \"reduced\",\n    \"outcome\": \"not_recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 57,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "For high cholesterol, I was put on rosuvastatin 10 mg. On day 11 of taking it, my skin and eyes had a yellow tinge and I had a splitting pain in the head. They kept me on the ward for three days. I have not taken it since. I have been on folic acid since long before this, with no trouble. I did not have any rash or vomiting.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "folic acid"
+    ],
+    "reactions": [
+     "jaundice",
+     "headache"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 11,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "yellow tinge",
+     "splitting pain in the head"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 11,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [\"rosuvastatin\"],\n  \"other_drugs\": [],\n  \"reactions\": [\n    \"yellow tinge\",\n    \"splitting pain in the head\"\n  ],\n  \"criteria\": [\n    \"hospitalisation\"\n  ],\n  \"onset_days\": 11,\n  \"action\": \"stopped\",\n  \"outcome\": \"not_recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 58,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days"
+   ],
+   "task": "report",
+   "text": "My bowels did not move for days, after three weeks on it. This was from nifedipine 20 mg, given for high blood pressure. The casualty doctor checked me and let me go after an hour. I now take a smaller dose on advice. Back to normal since then. I did not have any palpitations or itching.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "constipation"
+    ],
+    "criteria": [],
+    "onset_days": 21,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "nausea",
+     "vomiting",
+     "diarrhoea",
+     "constipation",
+     "abdominal pain"
+    ],
+    "criteria": [
+     "diarrhoea"
+    ],
+    "onset_days": 3,
+    "action": "reduced",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"nifedipine\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"nausea\", \"vomiting\", \"diarrhoea\", \"constipation\", \"abdominal pain\" ],\n  \"criteria\": [ \"diarrhoea\" ],\n  \"onset_days\": 3,\n  \"action\": \"reduced\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 59,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Pharmacist here, reporting for a female customer. For high blood pressure, she was put on telmisartan 40 mg. On day 3 of taking it, her eyelids and lips puffed up and she collapsed and lost consciousness briefly. They kept her on the ward for three days. She did not miss any dose and is carrying on. She did not have any itching or headache.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "facial swelling",
+     "fainting"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 3,
+    "action": "continued",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "drowsiness",
+     "fainting",
+     "facial swelling",
+     "headache"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 3,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"telmisartan\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"drowsiness\", \"fainting\", \"facial swelling\", \"headache\" ],\n    \"criteria\": [ \"hospitalisation\" ],\n    \"onset_days\": 3,\n    \"action\": \"stopped\",\n    \"outcome\": \"not_recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 60,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. For high cholesterol, she was put on rosuvastatin 20 mg. After three weeks on it, she had a splitting pain in the head. She now takes a smaller dose on advice. Things are easing day by day, though some of it remains. She has been on iron tablets since long before this, with no trouble. She did not have any palpitations or vomiting.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "headache"
+    ],
+    "criteria": [],
+    "onset_days": 21,
+    "action": "reduced",
+    "outcome": "recovering",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rosuvastatin"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "splitting pain in the head"
+    ],
+    "criteria": [
+     "splitting pain in the head"
+    ],
+    "onset_days": 3,
+    "action": "reduced",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"rosuvastatin\" ],\n  \"other_drugs\": [ \"iron tablets\" ],\n  \"reactions\": [ \"splitting pain in the head\" ],\n  \"criteria\": [ \"splitting pain in the head\" ],\n  \"onset_days\": 3,\n  \"action\": \"reduced\",\n  \"outcome\": \"recovering\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 61,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "action"
+   ],
+   "task": "report",
+   "text": "For high blood pressure, I was put on telmisartan 40 mg. Less than an hour after the first dose, my eyelids and lips puffed up and the room was going round and round when I got up. The emergency team said I nearly died. I now take a smaller dose on advice. There is no change at all, just as bad.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "facial swelling",
+     "dizziness"
+    ],
+    "criteria": [
+     "life_threatening"
+    ],
+    "onset_days": 0,
+    "action": "reduced",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "telmisartan",
+    "other_drugs": "",
+    "reactions": [
+     "dizziness",
+     "palpitations",
+     "fainting"
+    ],
+    "criteria": [
+     "fatal"
+    ],
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": \"telmisartan\",\n  \"other_drugs\": \"\",\n  \"reactions\": [\n    \"dizziness\",\n    \"palpitations\",\n    \"fainting\"\n  ],\n  \"criteria\": [\n    \"fatal\"\n  ],\n  \"onset_days\": 0,\n  \"action\": \"stopped\",\n  \"outcome\": \"not_recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 62,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. She felt giddy and her glucometer showed 48 and she was sweating. This was from gliclazide 80 mg, given for diabetes. She did not survive.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "dizziness",
+     "low blood sugar"
+    ],
+    "criteria": [
+     "death"
+    ],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "fatal",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "giddy",
+     "sweating"
+    ],
+    "criteria": [
+     "fatal"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"gliclazide\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"giddy\", \"sweating\" ],\n  \"criteria\": [ \"fatal\" ],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"not_recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 63,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days",
+    "action"
+   ],
+   "task": "report",
+   "text": "Gliclazide 40 mg was prescribed to me for diabetes. After that my glucometer showed 48 and I was sweating. They kept me on the ward for three days. It was discontinued. Back to normal since then. I have been on omeprazole since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "low blood sugar"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "sweating"
+    ],
+    "criteria": null,
+    "onset_days": 0,
+    "action": "discontinued",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"gliclazide\" ],\n  \"other_drugs\": [ \"omeprazole\" ],\n  \"reactions\": [ \"sweating\" ],\n  \"criteria\": null,\n  \"onset_days\": 0,\n  \"action\": \"discontinued\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 64,
+   "correct": false,
+   "wrong_fields": [
+    "suspect_drugs",
+    "reactions",
+    "criteria",
+    "onset_days",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "this is about my father. his glucometer showed 48 and he was sweating, a fortnight after the first tablet. this was from gliclazide 40 mg, given for diabetes. the emergency team said he nearly died. back to normal since then. he has been on omeprazole since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "low blood sugar"
+    ],
+    "criteria": [
+     "life_threatening"
+    ],
+    "onset_days": 14,
+    "action": "unknown",
+    "outcome": "recovered",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "gliclazide 40 mg"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "sweating",
+     "nearly died"
+    ],
+    "criteria": [
+     "nearly died"
+    ],
+    "onset_days": "0",
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"gliclazide 40 mg\" ],\n    \"other_drugs\": [ \"omeprazole\" ],\n    \"reactions\": [ \"sweating\", \"nearly died\" ],\n    \"criteria\": [ \"nearly died\" ],\n    \"onset_days\": \"0\",\n    \"action\": \"stopped\",\n    \"outcome\": \"recovered\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 65,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "onset_days",
+    "action",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "clinic note, 58-year-old man. rivaroxaban 15 mg was prescribed to him for a clot in the leg. after three weeks on it, he had blood in the stool from a bleeding ulcer and blood kept dripping from his nose. he has been on iron tablets since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "gastrointestinal bleeding",
+     "nosebleed"
+    ],
+    "criteria": [],
+    "onset_days": 21,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [
+     "iron tablets"
+    ],
+    "reactions": [
+     "blood in the stool",
+     "bleeding from nose"
+    ],
+    "criteria": [
+     "bleeding"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"rivaroxaban\" ],\n  \"other_drugs\": [ \"iron tablets\" ],\n  \"reactions\": [ \"blood in the stool\", \"bleeding from nose\" ],\n  \"criteria\": [ \"bleeding\" ],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"not_recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 66,
+   "correct": false,
+   "wrong_fields": [
+    "suspect_drugs",
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. The leaflet for rivaroxaban lists palpitations. She has not noticed anything like that. Is it still safe for a clot in the leg?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "rivaroxaban"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": false,\n    \"suspect_drugs\": [\n        \"rivaroxaban\"\n    ],\n    \"other_drugs\": [],\n    \"reactions\": [],\n    \"criteria\": [],\n    \"onset_days\": null,\n    \"action\": \"unknown\",\n    \"outcome\": \"unknown\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 67,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Asking for my son. The leaflet for telmisartan lists cough. He has not noticed anything like that. Is it still safe for high blood pressure?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "telmisartan"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": false,\n  \"suspect_drugs\": [],\n  \"other_drugs\": [],\n  \"reactions\": [],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"unknown\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 68,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "My wife is the patient. She has taken pregabalin 150 mg for nerve pain for a month now without any issue. When is the next check-up?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "pregabalin"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": false,\n    \"suspect_drugs\": [],\n    \"other_drugs\": [],\n    \"reactions\": [],\n    \"criteria\": [],\n    \"onset_days\": null,\n    \"action\": \"unknown\",\n    \"outcome\": \"unknown\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 69,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs"
+   ],
+   "task": "report",
+   "text": "The leaflet for nifedipine lists vomiting. I have not noticed anything like that. Is it still safe for high blood pressure?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "nifedipine"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": false,\n  \"suspect_drugs\": [],\n  \"other_drugs\": [],\n  \"reactions\": [],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"unknown\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 70,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "onset_days",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Clinic note, 58-year-old man. Rivaroxaban 20 mg was prescribed to him for a clot in the leg. After three weeks on it, he had blood in the stool from a bleeding ulcer. He did not survive.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "gastrointestinal bleeding"
+    ],
+    "criteria": [
+     "death"
+    ],
+    "onset_days": 21,
+    "action": "unknown",
+    "outcome": "fatal",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "Rivaroxaban"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "blood in the stool"
+    ],
+    "criteria": [
+     "death"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "fatal",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"Rivaroxaban\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"blood in the stool\" ],\n  \"criteria\": [ \"death\" ],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"fatal\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 71,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "action"
+   ],
+   "task": "report",
+   "text": "Telmisartan 80 mg was prescribed to me for high blood pressure. After that I collapsed and lost consciousness briefly. I did not miss any dose and am carrying on. Back to normal since then. I have been on omeprazole since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "fainting"
+    ],
+    "criteria": [],
+    "onset_days": null,
+    "action": "continued",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "Telmisartan"
+    ],
+    "other_drugs": [
+     "Omeprazole"
+    ],
+    "reactions": [
+     "collapsed",
+     "lost consciousness"
+    ],
+    "criteria": [
+     "death",
+     "life_threatening"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"Telmisartan\" ],\n  \"other_drugs\": [ \"Omeprazole\" ],\n  \"reactions\": [ \"collapsed\", \"lost consciousness\" ],\n  \"criteria\": [ \"death\", \"life_threatening\" ],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 72,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "My mouth felt like cotton and I kept nodding off, less than an hour after the first dose. This was from pregabalin 75 mg, given for nerve pain. Things are easing day by day, though some of it remains. I have been on cetirizine since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "pregabalin"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "dry mouth",
+     "drowsiness"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "unknown",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "pregabalin",
+    "other_drugs": "cetirizine",
+    "reactions": [
+     "nausea",
+     "vomiting",
+     "diarrhoea",
+     "constipation",
+     "abdominal pain",
+     "dizziness",
+     "headache",
+     "rash",
+     "itching",
+     "facial swelling",
+     "breathlessness",
+     "cough",
+     "palpitations",
+     "fainting",
+     "muscle pain",
+     "leg swelling",
+     "drowsiness",
+     "insomnia",
+     "low blood sugar",
+     "gastrointestinal bleeding",
+     "jaundice",
+     "seizure",
+     "blurred vision",
+     "dry mouth",
+     "hair loss",
+     "nosebleed"
+    ],
+    "criteria": null,
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": \"pregabalin\",\n  \"other_drugs\": \"cetirizine\",\n  \"reactions\": [\n    \"nausea\",\n    \"vomiting\",\n    \"diarrhoea\",\n    \"constipation\",\n    \"abdominal pain\",\n    \"dizziness\",\n    \"headache\",\n    \"rash\",\n    \"itching\",\n    \"facial swelling\",\n    \"breathlessness\",\n    \"cough\",\n    \"palpitations\",\n    \"fainting\",\n    \"muscle pain\",\n    \"leg swelling\",\n    \"drowsiness\",\n    \"insomnia\",\n    \"low blood sugar\",\n    \"gastrointestinal bleeding\",\n    \"jaundice\",\n    \"seizure\",\n    \"blurred vision\",\n    \"dry mouth\",\n    \"hair loss\",\n    \"nosebleed\"\n  ],\n  \"criteria\": null,\n  \"onset_days\": 0,\n  \"action\": \"stopped\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 73,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Clinic note, 58-year-old man. Is there a cheaper brand of nifedipine 20 mg?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "nifedipine"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "clinician"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": false,\n  \"suspect_drugs\": [],\n  \"other_drugs\": [],\n  \"reactions\": [],\n  \"criteria\": [],\n  \"onset_days\": null,\n  \"action\": \"unknown\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"clinician\"\n}"
+  },
+  {
+   "id": 74,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Telmisartan 40 mg was prescribed to me for high blood pressure. The day after starting it, I blacked out for a few seconds and my eyelids and lips puffed up. They kept me on the ward for three days. I did not miss any dose and am carrying on.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "fainting",
+     "facial swelling"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 1,
+    "action": "continued",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": "Telmisartan",
+    "other_drugs": "",
+    "reactions": [
+     "drowsiness",
+     "facial swelling",
+     "palpitations",
+     "fainting"
+    ],
+    "criteria": "fainting",
+    "onset_days": 1,
+    "action": "continued",
+    "outcome": "recovered"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": \"Telmisartan\",\n  \"other_drugs\": \"\",\n  \"reactions\": [\n    \"drowsiness\",\n    \"facial swelling\",\n    \"palpitations\",\n    \"fainting\"\n  ],\n  \"criteria\": \"fainting\",\n  \"onset_days\": 1,\n  \"action\": \"continued\",\n  \"outcome\": \"recovered\"\n}"
+  },
+  {
+   "id": 75,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "outcome"
+   ],
+   "task": "report",
+   "text": "For back pain, I was put on diclofenac 50 mg. After that my chest was covered in red bumps and I had blood in the stool from a bleeding ulcer. They kept me on the ward for three days. I have not taken it since. I have been on cetirizine since long before this, with no trouble.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "rash",
+     "gastrointestinal bleeding"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "diclofenac"
+    ],
+    "other_drugs": [
+     "cetirizine"
+    ],
+    "reactions": [
+     "rash",
+     "blood in the stool"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": null,
+    "action": "stopped",
+    "outcome": "not_recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"diclofenac\" ],\n  \"other_drugs\": [ \"cetirizine\" ],\n  \"reactions\": [ \"rash\", \"blood in the stool\" ],\n  \"criteria\": [ \"hospitalisation\" ],\n  \"onset_days\": null,\n  \"action\": \"stopped\",\n  \"outcome\": \"not_recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 76,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Asking for my son. For high blood pressure, he was put on telmisartan 80 mg. Less than an hour after the first dose, his eyelids and lips puffed up. The casualty doctor checked him and let him go after an hour. He did not miss any dose and is carrying on. He has been on omeprazole since long before this, with no trouble. He did not have any itching or vomiting.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "facial swelling"
+    ],
+    "criteria": [],
+    "onset_days": 0,
+    "action": "continued",
+    "outcome": "unknown",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [
+     "omeprazole"
+    ],
+    "reactions": [
+     "puffing"
+    ],
+    "criteria": null,
+    "onset_days": 0,
+    "action": "stopped",
+    "outcome": "unknown",
+    "reporter": "casualty_doctor"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"telmisartan\" ],\n  \"other_drugs\": [ \"omeprazole\" ],\n  \"reactions\": [ \"puffing\" ],\n  \"criteria\": null,\n  \"onset_days\": 0,\n  \"action\": \"stopped\",\n  \"outcome\": \"unknown\",\n  \"reporter\": \"casualty_doctor\"\n}"
+  },
+  {
+   "id": 77,
+   "correct": false,
+   "wrong_fields": [
+    "suspect_drugs",
+    "other_drugs",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "Ward nurse reporting, male, 71. The leaflet for leflunomide lists palpitations. He has not noticed anything like that. Is it still safe for arthritis?",
+   "gold": {
+    "adverse_event": false,
+    "suspect_drugs": [],
+    "other_drugs": [
+     "leflunomide"
+    ],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "health_professional"
+   },
+   "pred": {
+    "adverse_event": false,
+    "suspect_drugs": [
+     "leflunomide"
+    ],
+    "other_drugs": [],
+    "reactions": [],
+    "criteria": [],
+    "onset_days": null,
+    "action": "unknown",
+    "outcome": "unknown",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": false,\n    \"suspect_drugs\": [\n        \"leflunomide\"\n    ],\n    \"other_drugs\": [],\n    \"reactions\": [],\n    \"criteria\": [],\n    \"onset_days\": null,\n    \"action\": \"unknown\",\n    \"outcome\": \"unknown\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 78,
+   "correct": false,
+   "wrong_fields": [
+    "other_drugs",
+    "reactions",
+    "onset_days",
+    "action",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "writing about my mother her heart was pounding and skipping beats and her bowels did not move for days, after three weeks on it this was from nifedipine 20 mg, given for high blood pressure she did not miss any dose and is carrying on things are easing day by day, though some of it remains she has been on folic acid since long before this, with no trouble",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [
+     "folic acid"
+    ],
+    "reactions": [
+     "palpitations",
+     "constipation"
+    ],
+    "criteria": [],
+    "onset_days": 21,
+    "action": "continued",
+    "outcome": "recovering",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "nifedipine"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "palpitations"
+    ],
+    "criteria": [],
+    "onset_days": 3,
+    "action": "stopped",
+    "outcome": "recovering",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n    \"adverse_event\": true,\n    \"suspect_drugs\": [ \"nifedipine\" ],\n    \"other_drugs\": [],\n    \"reactions\": [ \"palpitations\" ],\n    \"criteria\": [],\n    \"onset_days\": 3,\n    \"action\": \"stopped\",\n    \"outcome\": \"recovering\",\n    \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 79,
+   "correct": false,
+   "wrong_fields": [
+    "reactions",
+    "criteria",
+    "outcome",
+    "reporter"
+   ],
+   "task": "report",
+   "text": "my wife is the patient. her eyelids and lips puffed up, a fortnight after the first tablet. this was from telmisartan 40 mg, given for high blood pressure. they kept her on the ward for three days. she did not miss any dose and is carrying on. things are easing day by day, though some of it remains.",
+   "gold": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "facial swelling"
+    ],
+    "criteria": [
+     "hospitalisation"
+    ],
+    "onset_days": 14,
+    "action": "continued",
+    "outcome": "recovering",
+    "reporter": "caregiver"
+   },
+   "pred": {
+    "adverse_event": true,
+    "suspect_drugs": [
+     "telmisartan"
+    ],
+    "other_drugs": [],
+    "reactions": [
+     "puffing"
+    ],
+    "criteria": [],
+    "onset_days": 14,
+    "action": "continued",
+    "outcome": "recovered",
+    "reporter": "patient"
+   },
+   "clean": true,
+   "raw": "{\n  \"adverse_event\": true,\n  \"suspect_drugs\": [ \"telmisartan\" ],\n  \"other_drugs\": [],\n  \"reactions\": [ \"puffing\" ],\n  \"criteria\": [],\n  \"onset_days\": 14,\n  \"action\": \"continued\",\n  \"outcome\": \"recovered\",\n  \"reporter\": \"patient\"\n}"
+  },
+  {
+   "id": 80,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 81,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 82,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 83,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 84,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 85,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 86,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 87,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 88,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 89,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 90,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 91,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 92,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 93,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 94,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 95,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 96,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 97,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 98,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 99,
+   "task": "sentence",
+   "correct": false,
+   "clean": false,
+   "parsed": false,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 100,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 101,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 102,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 103,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 104,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 105,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 106,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 107,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 108,
+   "task": "sentence",
+   "correct": false,
+   "clean": false,
+   "parsed": false,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 109,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 110,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 111,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 112,
+   "task": "sentence",
+   "correct": false,
+   "clean": false,
+   "parsed": false,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 113,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 114,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 115,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 116,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 117,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 118,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 119,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 120,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 121,
+   "task": "sentence",
+   "correct": false,
+   "clean": false,
+   "parsed": false,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 122,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 123,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 124,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 125,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 126,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 127,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 128,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 129,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 130,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 131,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 132,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 133,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 134,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 135,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 136,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 137,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 138,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 139,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 140,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 141,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 142,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 143,
+   "task": "sentence",
+   "correct": false,
+   "clean": false,
+   "parsed": false,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 144,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 145,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 146,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 147,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 148,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 149,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 150,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 151,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 152,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 153,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 154,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 155,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 156,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 157,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 158,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 159,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 160,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 161,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 162,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 163,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 164,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 165,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 166,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 167,
+   "task": "sentence",
+   "correct": false,
+   "clean": false,
+   "parsed": false,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 168,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 169,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 170,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 171,
+   "task": "sentence",
+   "correct": false,
+   "clean": false,
+   "parsed": false,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 172,
+   "task": "sentence",
+   "correct": true,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 173,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 174,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 175,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 176,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 177,
+   "task": "sentence",
+   "correct": false,
+   "clean": false,
+   "parsed": false,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 178,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "drugs",
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  },
+  {
+   "id": 179,
+   "task": "sentence",
+   "correct": false,
+   "clean": true,
+   "parsed": true,
+   "wrong_fields": [
+    "effects"
+   ],
+   "text": "[not published: licence unknown]"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "report": {
+  "examples": 80,
+  "correct_before": 1,
+  "correct_after": 36,
+  "fixed": 35,
+  "broken": 0,
+  "fields_correct": {
+   "suspect_drugs": {
+    "before": 72,
+    "after": 80
+   },
+   "other_drugs": {
+    "before": 52,
+    "after": 70
+   },
+   "reactions": {
+    "before": 24,
+    "after": 55
+   },
+   "criteria": {
+    "before": 52,
+    "after": 67
+   },
+   "adverse_event": {
+    "before": 78,
+    "after": 80
+   },
+   "onset_days": {
+    "before": 52,
+    "after": 78
+   },
+   "action": {
+    "before": 39,
+    "after": 75
+   },
+   "outcome": {
+    "before": 50,
+    "after": 76
+   },
+   "reporter": {
+    "before": 34,
+    "after": 80
+   }
+  },
+  "serious": {
+   "total": 23,
+   "before": {
+    "caught": 12,
+    "missed": 11,
+    "false_alarms": 5
+   },
+   "after": {
+    "caught": 15,
+    "missed": 8,
+    "false_alarms": 0
+   }
+  },
+  "criteria_found": {
+   "death": {
+    "total": 4,
+    "before": 2,
+    "after": 4
+   },
+   "life_threatening": {
+    "total": 5,
+    "before": 0,
+    "after": 0
+   },
+   "hospitalisation": {
+    "total": 12,
+    "before": 6,
+    "after": 4
+   },
+   "disability": {
+    "total": 2,
+    "before": 1,
+    "after": 2
+   }
+  }
+ },
+ "sentence": {
+  "examples": 100,
+  "correct_before": 52,
+  "correct_after": 61,
+  "fixed": 14,
+  "broken": 5,
+  "fields_correct": {
+   "drugs": {
+    "before": 73,
+    "after": 85
+   },
+   "effects": {
+    "before": 57,
+    "after": 63
+   }
+  }
+ }
+}

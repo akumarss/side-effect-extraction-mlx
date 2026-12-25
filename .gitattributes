@@ -1,0 +1,4 @@
+*.safetensors binary
+*.png binary
+*.sh text eol=lf
+results/**/*.html linguist-generated

@@ -1,0 +1,47 @@
+[
+ {
+  "step": 0,
+  "report": 0.0,
+  "sentence": 0.45
+ },
+ {
+  "step": 200,
+  "report": 0.9,
+  "sentence": 0.6
+ },
+ {
+  "step": 400,
+  "report": 0.95,
+  "sentence": 0.6
+ },
+ {
+  "step": 600,
+  "report": 1.0,
+  "sentence": 0.5
+ },
+ {
+  "step": 800,
+  "report": 0.85,
+  "sentence": 0.55
+ },
+ {
+  "step": 1000,
+  "report": 1.0,
+  "sentence": 0.6
+ },
+ {
+  "step": 1200,
+  "report": 0.95,
+  "sentence": 0.55
+ },
+ {
+  "step": 1400,
+  "report": 1.0,
+  "sentence": 0.55
+ },
+ {
+  "step": 1600,
+  "report": 1.0,
+  "sentence": 0.65
+ }
+]

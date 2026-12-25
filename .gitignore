@@ -1,0 +1,23 @@
+# Python and tools
+.venv/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
+.DS_Store
+.env
+
+# Public corpus: licence unknown, so download it instead of committing it
+data/raw/
+data/final/
+
+# Raw answers contain corpus sentences. The *.public.json versions are safe to commit
+results/*/before.json
+results/*/after.json
+
+# Quick trials, old runs and in-between checkpoints
+config/.quick_*.yaml
+results/*-quick/
+adapters/*-quick/
+adapters/*-old-*/
+adapters/*/0*_adapters.safetensors
